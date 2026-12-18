@@ -47,7 +47,6 @@ export default function Register_account() {
         specialChar: false,
     });
 
-    ;
     // حالة لحفظ أخطاء الحقول فردياً
     const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
     const ageSelectRef = useRef<HTMLSelectElement | null>(null);
@@ -68,7 +67,8 @@ export default function Register_account() {
 
     const navigate = useNavigate();
     const { setIsAuthenticated } = useAuth();
-    console.log(fieldErrors)
+    console.log(fieldErrors);
+
     const handleCountryChange = (countryCode: string) => {
         const country = countries.find((c) => c.code === countryCode.toLowerCase());
         const countryName = country?.name || "";
@@ -85,117 +85,118 @@ export default function Register_account() {
             setFormData((prev) => ({ ...prev, dial: country.dial }));
         }
     };
-    useEffect(() => {
-        const instances: Choices[] = [];
-        const cleanups: (() => void)[] = [];
 
-        // 1. تهيئة اختيار الدولة مع الأعلام برمجياً
-        if (countrySelectRef.current) {
-            const countryInstance = new Choices(countrySelectRef.current, {
-                searchEnabled: true,
-                removeItemButton: true,
-                allowHTML: true,
-                placeholder: true,
-                placeholderValue: "اختر دولة",
-                itemSelectText: '',
-                shouldSort: false,
-            });
+    // useEffect(() => {
+    //     const instances: Choices[] = [];
+    //     const cleanups: (() => void)[] = [];
 
-            countryInstance.setChoices(
-                countries.map((c) => ({
-                    value: c.code,
-                    label: `<span class="fi fi-${c.code} ms-2 text-xl md:text-[20px]"></span> ${c.name}`,
-                    selected: c.code === selectedCountry,
-                })),
-                "value",
-                "label",
-                true
-            );
+    //     // 1. تهيئة اختيار الدولة مع الأعلام برمجياً
+    //     if (countrySelectRef.current) {
+    //         const countryInstance = new Choices(countrySelectRef.current, {
+    //             searchEnabled: true,
+    //             removeItemButton: true,
+    //             allowHTML: true,
+    //             placeholder: true,
+    //             placeholderValue: "اختر دولة",
+    //             itemSelectText: "",
+    //             shouldSort: false,
+    //         });
 
-            const handleDOMChange = (e: Event) => {
-                const target = e.target as HTMLSelectElement;
-                handleCountryChange(target.value);
-            };
+    //         countryInstance.setChoices(
+    //             countries.map((c) => ({
+    //                 value: c.code,
+    //                 label: `<span class="fi fi-${c.code} ms-2 text-xl md:text-[20px]"></span> ${c.name}`,
+    //                 selected: c.code === selectedCountry,
+    //             })),
+    //             "value",
+    //             "label",
+    //             true
+    //         );
 
-            countrySelectRef.current.addEventListener("change", handleDOMChange);
-            cleanups.push(() => countrySelectRef.current?.removeEventListener("change", handleDOMChange));
-            instances.push(countryInstance);
-        }
+    //         const handleDOMChange = (e: Event) => {
+    //             const target = e.target as HTMLSelectElement;
+    //             handleCountryChange(target.value);
+    //         };
 
-        // 2. تهيئة اختيار رمز الدولة مع الأعلام برمجياً
-        if (countrySelectDialRef.current) {
-            const dialInstance = new Choices(countrySelectDialRef.current, {
-                searchEnabled: true,
-                removeItemButton: true,
-                allowHTML: true,
-                placeholder: true,
-                placeholderValue: "رمز الدولة",
-                itemSelectText: '',
-                shouldSort: false,
-            });
+    //         countrySelectRef.current.addEventListener("change", handleDOMChange);
+    //         cleanups.push(() => countrySelectRef.current?.removeEventListener("change", handleDOMChange));
+    //         instances.push(countryInstance);
+    //     }
 
-            dialInstance.setChoices(
-                countries.map((c) => ({
-                    value: c.dial,
-                    // تم جعل محتوى العنصر بحجم text-base بدلاً من text-xl مع ضبط اتجاه النص LTR
-                    label: `<div dir="ltr" class="flex items-center gap-1.5 text-base font-medium">
-                        <span class="fi fi-${c.code}"></span> 
-                        <span>${c.name}</span> 
-                        <span class="text-gray-500">(${c.dial})</span>
-                    </div>`,
-                    selected: c.dial === selectedCountryDial,
-                })),
-                "value",
-                "label",
-                true
-            );
+    //     // 2. تهيئة اختيار رمز الدولة مع الأعلام برمجياً
+    //     if (countrySelectDialRef.current) {
+    //         const dialInstance = new Choices(countrySelectDialRef.current, {
+    //             searchEnabled: true,
+    //             removeItemButton: true,
+    //             allowHTML: true,
+    //             placeholder: true,
+    //             placeholderValue: "رمز الدولة",
+    //             itemSelectText: "",
+    //             shouldSort: false,
+    //         });
 
-            const handleDOMChange = (e: Event) => {
-                const target = e.target as HTMLSelectElement;
-                handleCountryDial(target.value);
-            };
+    //         dialInstance.setChoices(
+    //             countries.map((c) => ({
+    //                 value: c.dial,
+    //                 label: `<div dir="ltr" class="flex items-center gap-1.5 text-base font-medium">
+    //                     <span class="fi fi-${c.code}"></span>
+    //                     <span>${c.name}</span>
+    //                     <span class="text-gray-500">(${c.dial})</span>
+    //                 </div>`,
+    //                 selected: c.dial === selectedCountryDial,
+    //             })),
+    //             "value",
+    //             "label",
+    //             true
+    //         );
 
-            countrySelectDialRef.current.addEventListener("change", handleDOMChange);
-            cleanups.push(() => countrySelectDialRef.current?.removeEventListener("change", handleDOMChange));
-            instances.push(dialInstance);
-        }
-        // باقي عناصر الاختيار (العمر، الجنس، المستوى...)
-        const setupChoice = (
-            ref: React.RefObject<HTMLSelectElement | null>,
-            onSelectChange?: (val: string) => void,
-            searchEnabled = false
-        ) => {
-            if (ref.current) {
-                const instance = new Choices(ref.current, {
-                    searchEnabled,
-                    removeItemButton: true,
-                    allowHTML: true,
-                    shouldSort: false,
+    //         const handleDOMChange = (e: Event) => {
+    //             const target = e.target as HTMLSelectElement;
+    //             handleCountryDial(target.value);
+    //         };
 
-                });
-                instances.push(instance);
+    //         countrySelectDialRef.current.addEventListener("change", handleDOMChange);
+    //         cleanups.push(() => countrySelectDialRef.current?.removeEventListener("change", handleDOMChange));
+    //         instances.push(dialInstance);
+    //     }
 
-                if (onSelectChange) {
-                    const handleDOMChange = (e: Event) => {
-                        const target = e.target as HTMLSelectElement;
-                        onSelectChange(target.value);
-                    };
-                    ref.current.addEventListener("change", handleDOMChange);
-                    cleanups.push(() => ref.current?.removeEventListener("change", handleDOMChange));
-                }
-            }
-        };
+    //     // باقي عناصر الاختيار (العمر، الجنس، المستوى...)
+    //     const setupChoice = (
+    //         ref: React.RefObject<HTMLSelectElement | null>,
+    //         onSelectChange?: (val: string) => void,
+    //         searchEnabled = false
+    //     ) => {
+    //         if (ref.current) {
+    //             const instance = new Choices(ref.current, {
+    //                 searchEnabled,
+    //                 removeItemButton: true,
+    //                 allowHTML: true,
+    //                 shouldSort: false,
+    //             });
+    //             instances.push(instance);
 
-        setupChoice(ageSelectRef, (val) => setFormData((prev) => ({ ...prev, age: val })), true);
-        setupChoice(genderSelectRef, (val) => setFormData((prev) => ({ ...prev, gender: val })), false);
-        setupChoice(educationSelectRef, (val) => setFormData((prev) => ({ ...prev, educationLevel: val })), false);
-        setupChoice(japaneseLevelSelectRef, (val) => setFormData((prev) => ({ ...prev, japaneseLevel: val })), false);
+    //             if (onSelectChange) {
+    //                 const handleDOMChange = (e: Event) => {
+    //                     const target = e.target as HTMLSelectElement;
+    //                     onSelectChange(target.value);
+    //                 };
+    //                 ref.current.addEventListener("change", handleDOMChange);
+    //                 cleanups.push(() => ref.current?.removeEventListener("change", handleDOMChange));
+    //             }
+    //         }
+    //     };
 
-        return () => {
-            cleanups.forEach((cleanup) => cleanup());
-            instances.forEach((instance) => instance.destroy());
-        };
-    }, []);
+    //     setupChoice(ageSelectRef, (val) => setFormData((prev) => ({ ...prev, age: val })), true);
+    //     setupChoice(genderSelectRef, (val) => setFormData((prev) => ({ ...prev, gender: val })), false);
+    //     setupChoice(educationSelectRef, (val) => setFormData((prev) => ({ ...prev, educationLevel: val })), false);
+    //     setupChoice(japaneseLevelSelectRef, (val) => setFormData((prev) => ({ ...prev, japaneseLevel: val })), false);
+
+    //     return () => {
+    //         cleanups.forEach((cleanup) => cleanup());
+    //         instances.forEach((instance) => instance.destroy());
+    //     };
+    // }, []);
+
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value }));
@@ -222,20 +223,18 @@ export default function Register_account() {
                 onSuccess: (data) => {
                     toast.success("تم التحقق من البريد الإلكتروني بنجاح");
 
-                    if (data?.token) localStorage.setItem('token', data.token);
+                    if (data?.token) localStorage.setItem("token", data.token);
                     if (setIsAuthenticated) setIsAuthenticated(true);
 
-                    navigate('/home');
+                    navigate("/home");
                 },
                 onError: (error) => {
                     const parsed = parseApiError(error);
 
                     if (parsed.isValidation) {
-                        // تخزين الأخطاء لتظهر تحت كل حقل
                         setFieldErrors(parsed.errors);
                         toast.error(parsed.message);
                     } else {
-                        // عرض إشعار بالخطأ العام
                         toast.error(parsed.message);
                     }
                 },
@@ -257,11 +256,9 @@ export default function Register_account() {
                     const parsed = parseApiError(error);
 
                     if (parsed.isValidation) {
-                        // تخزين الأخطاء لتظهر تحت كل حقل
                         setFieldErrors(parsed.errors);
                         toast.error(parsed.message);
                     } else {
-                        // عرض إشعار بالخطأ العام
                         toast.error(parsed.message);
                     }
                 },
@@ -273,7 +270,6 @@ export default function Register_account() {
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
 
-        // التحققات الأولية (Validations)
         if (formData.email !== confirmEmail) {
             setErrorEmail("يجب أن يكون البريد الإلكتروني صحيحًا ومتطابقًا.");
             return;
@@ -322,7 +318,6 @@ export default function Register_account() {
             password_confirmation: formData.confirmPassword,
         };
 
-        // تنفيذ الـ Mutation
         registerMutation.mutate(payload, {
             onSuccess: () => {
                 toast.success("تم التسجيل بنجاح، تحقق من بريدك الإلكتروني لتفعيل الحساب");
@@ -332,11 +327,9 @@ export default function Register_account() {
                 const parsed = parseApiError(error);
 
                 if (parsed.isValidation) {
-                    // تخزين الأخطاء لتظهر تحت كل حقل
                     setFieldErrors(parsed.errors);
                     toast.error(parsed.message);
                 } else {
-                    // عرض إشعار بالخطأ العام
                     toast.error(parsed.message);
                 }
             },
@@ -355,25 +348,139 @@ export default function Register_account() {
         "w-full p-2 h-[45px] box-border bg-white border-2 border-[#C5A059] focus:outline-none focus:ring-1 focus:ring-[#8B151A] focus:border-[#8B151A] rounded-[5px] text-xl md:text-[25px]";
     const labelClasses = "block mb-2 font-bold text-xl md:text-2xl";
     const requiredStar = <span className="text-[#8B151A]">*</span>;
+
     useEffect(() => {
         if (showVerificationField === true) {
-            // قفز ناعم (Smooth) لأعلى الصفحة
             window.scrollTo({
                 top: 0,
-                behavior: "smooth", // يجعل الحركة سلسة وليست قفزة مفاجئة
+                behavior: "smooth",
             });
         }
     }, [showVerificationField]);
+    useEffect(() => {
+        const instances: Choices[] = [];
+        const cleanups: (() => void)[] = [];
+
+        // 1. اختيار الدولة
+        if (countrySelectRef.current) {
+            const countryInstance = new Choices(countrySelectRef.current, {
+                searchEnabled: true,
+                searchPlaceholderValue: "ابحث عن دولة...",
+                removeItemButton: false,
+                allowHTML: true,
+                placeholder: true,
+                placeholderValue: "اختر دولة",
+                itemSelectText: "",
+                shouldSort: false,
+            });
+
+            countryInstance.setChoices(
+                countries.map((c) => ({
+                    value: c.code,
+                    label: `<span class="inline-flex items-center gap-2"><span class="fi fi-${c.code} text-lg"></span><span>${c.name}</span></span>`,
+                    selected: Boolean(selectedCountry && c.code === selectedCountry),
+                })),
+                "value",
+                "label",
+                true
+            );
+
+            const handleDOMChange = (e: Event) => {
+                const target = e.target as HTMLSelectElement;
+                handleCountryChange(target.value);
+            };
+
+            countrySelectRef.current.addEventListener("change", handleDOMChange);
+            cleanups.push(() => countrySelectRef.current?.removeEventListener("change", handleDOMChange));
+            instances.push(countryInstance);
+        }
+
+        // 2. اختيار رمز الدولة
+        if (countrySelectDialRef.current) {
+            const dialInstance = new Choices(countrySelectDialRef.current, {
+                searchEnabled: true,
+                searchPlaceholderValue: "ابحث عن الرمز...",
+                removeItemButton: false,
+                allowHTML: true,
+                placeholder: true,
+                placeholderValue: "رمز الدولة",
+                itemSelectText: "",
+                shouldSort: false,
+            });
+
+            dialInstance.setChoices(
+                countries.map((c) => ({
+                    value: c.dial,
+                    label: `<span dir="ltr" class="inline-flex items-center gap-1.5 text-sm font-medium"><span class="fi fi-${c.code}"></span><span>${c.name}</span><span class="text-gray-500">(${c.dial})</span></span>`,
+                    selected: Boolean(selectedCountryDial && c.dial === selectedCountryDial),
+                })),
+                "value",
+                "label",
+                true
+            );
+
+            const handleDOMChange = (e: Event) => {
+                const target = e.target as HTMLSelectElement;
+                handleCountryDial(target.value);
+            };
+
+            countrySelectDialRef.current.addEventListener("change", handleDOMChange);
+            cleanups.push(() => countrySelectDialRef.current?.removeEventListener("change", handleDOMChange));
+            instances.push(dialInstance);
+        }
+
+        // 3. باقي القوائم
+        const setupChoice = (
+            ref: React.RefObject<HTMLSelectElement | null>,
+            placeholderValue: string,
+            onSelectChange?: (val: string) => void,
+            searchEnabled = false
+        ) => {
+            if (ref.current) {
+                const instance = new Choices(ref.current, {
+                    searchEnabled,
+                    searchPlaceholderValue: "ابحث...",
+                    removeItemButton: false,
+                    allowHTML: true,
+                    placeholder: true,
+                    placeholderValue,
+                    itemSelectText: "",
+                    shouldSort: false,
+                });
+                instances.push(instance);
+
+                if (onSelectChange) {
+                    const handleDOMChange = (e: Event) => {
+                        const target = e.target as HTMLSelectElement;
+                        onSelectChange(target.value);
+                    };
+                    ref.current.addEventListener("change", handleDOMChange);
+                    cleanups.push(() => ref.current?.removeEventListener("change", handleDOMChange));
+                }
+            }
+        };
+
+        setupChoice(ageSelectRef, "اختر العمر", (val) => setFormData((prev) => ({ ...prev, age: val })), true);
+        setupChoice(genderSelectRef, "اختر الجنس", (val) => setFormData((prev) => ({ ...prev, gender: val })), false);
+        setupChoice(educationSelectRef, "اختر المستوى التعليمي", (val) => setFormData((prev) => ({ ...prev, educationLevel: val })), false);
+        setupChoice(japaneseLevelSelectRef, "اختر مستوى اللغة اليابانية", (val) => setFormData((prev) => ({ ...prev, japaneseLevel: val })), false);
+
+        return () => {
+            cleanups.forEach((cleanup) => cleanup());
+            instances.forEach((instance) => instance.destroy());
+        };
+    }, []);
+
     return (
         <div className="my-3 mb-5 mx-[12px] xl:mx-[90px] [&_.choices__inner]:bg-[#f5f7f7] [&_.choices__inner]:border-[#C5A059] [&_.choices__inner]:border-2 [&_.choices__inner]:rounded-[5px] [&_.choices__inner]:text-[20px] [&_.choices__inner]:text-[#8B151A] [&_.choices__item]:text-[#8B151A] [&_.choices__list--single_.choices__item.choices__placeholder]:text-[#8B151A]">
-            <div className="flex flex-col lg:flex-row-reverse">
+            <div className="flex flex-col lg:flex-row rounded-2xl overflow-hidden shadow-lg border border-[#C5A059]/40 bg-white">
                 {/* القسم الأيسر / Header */}
-                <div className="w-full lg:w-1/2 bg-[#8B151A] p-[5px] max-[600px]:p-[5px] max-lg:flex max-lg:items-center max-lg:justify-center max-lg:flex-wrap">
+                <div className="w-full lg:w-1/2 flex flex-col bg-gradient-to-br from-[#8B151A] via-red-900 to-red-950">
                     <Register_header />
                 </div>
-
                 {/* القسم الأيمن / Form */}
                 <div className="w-full lg:w-1/2">
+
                     {!showVerificationField ? (
                         <form dir="rtl" className="max-w-[600px] mx-auto p-2.5 md:p-5" onSubmit={handleSubmit}>
                             <h1 className="font-bold text-[#8B151A] text-center mb-4 mt-4 text-2xl md:text-4xl">
@@ -411,7 +518,7 @@ export default function Register_account() {
                                 <select
                                     ref={countrySelectRef}
                                     className={`${inputClasses} w-full rounded-[5px] text-xl`}
-                                ></select>
+                                />
                                 {errorCountry && <span className="text-[#8B151A] text-[16px]">يرجى اختيار دولة.</span>}
                             </div>
 
@@ -500,7 +607,6 @@ export default function Register_account() {
                             <div className="mb-4">
                                 <label className={labelClasses}>رقم الهاتف:</label>
                                 <div className="flex gap-2 w-full">
-                                    {/* حقل ادخال رقم الهاتف */}
                                     <input
                                         type="tel"
                                         name="phone"
@@ -510,13 +616,12 @@ export default function Register_account() {
                                         style={{ direction: "ltr" }}
                                     />
 
-                                    {/* حقل رمز الدولة (مصغر وباتجاه LTR) */}
-                                    <div className="w-1/3 min-w-[180px] dir-ltr-dial [&_.choices__inner]:!text-base [&_.choices__item]:!text-base [&_.choices__list--dropdown_.choices__item]:!text-base">
+                                    <div className="w-1/3 min-w-[140px] dir-ltr-dial [&_.choices__inner]:!text-base [&_.choices__item]:!text-base [&_.choices__list--dropdown_.choices__item]:!text-base">
                                         <select
                                             ref={countrySelectDialRef}
                                             dir="ltr"
                                             className={`${inputClasses} w-full rounded-[5px] text-base`}
-                                        ></select>
+                                        />
                                     </div>
                                 </div>
                                 {phoneError && <span className="text-[#8B151A] text-[16px] mt-1 block">{phoneError}</span>}
@@ -563,15 +668,17 @@ export default function Register_account() {
                                         value={formData.password}
                                         onChange={handleChange}
                                         onPaste={handlePaste}
-                                        className={`${inputClasses} pr-[30px]`}
+                                        className={`${inputClasses} pr-12`}
                                         style={{ direction: "ltr" }}
                                     />
-                                    <span
+                                    <button
+                                        type="button"
                                         onClick={togglePasswordVisibility}
-                                        className="absolute top-1/2 right-[10px] -translate-y-1/2 cursor-pointer text-[#C5A059] hover:text-[#8B151A] transition-colors"
+                                        aria-label={passwordVisible ? "إخفاء كلمة السر" : "إظهار كلمة السر"}
+                                        className="absolute inset-y-0 right-2 my-auto h-9 w-9 flex items-center justify-center rounded-lg text-[#C5A059] hover:text-[#8B151A] hover:bg-[#C5A059]/15 transition-colors cursor-pointer"
                                     >
                                         {passwordVisible ? <FaEyeSlash size={20} /> : <IoEyeSharp size={20} />}
-                                    </span>
+                                    </button>
                                 </div>
                                 {passwordError && <p className="text-[#8B151A] mt-1">{passwordError}</p>}
 
@@ -604,15 +711,17 @@ export default function Register_account() {
                                         value={formData.confirmPassword}
                                         onChange={handleChange}
                                         onPaste={handlePaste}
-                                        className={`${inputClasses} pr-[30px]`}
+                                        className={`${inputClasses} pr-12`}
                                         style={{ direction: "ltr" }}
                                     />
-                                    <span
+                                    <button
+                                        type="button"
                                         onClick={toggleConfirmPasswordVisibility}
-                                        className="absolute top-1/2 right-[10px] -translate-y-1/2 cursor-pointer text-[#C5A059] hover:text-[#8B151A] transition-colors"
+                                        aria-label={confirmPasswordVisible ? "إخفاء تأكيد كلمة السر" : "إظهار تأكيد كلمة السر"}
+                                        className="absolute inset-y-0 right-2 my-auto h-9 w-9 flex items-center justify-center rounded-lg text-[#C5A059] hover:text-[#8B151A] hover:bg-[#C5A059]/15 transition-colors cursor-pointer"
                                     >
                                         {confirmPasswordVisible ? <FaEyeSlash size={20} /> : <IoEyeSharp size={20} />}
-                                    </span>
+                                    </button>
                                 </div>
                             </div>
 
@@ -647,10 +756,10 @@ export default function Register_account() {
 
                             <button
                                 type="submit"
-                                disabled={registerMutation.isPending}
+                                disabled={verifyOtpMutation.isPending}
                                 className="w-full h-[50px] bg-[#8B151A] text-white font-bold text-xl rounded-[5px] mt-2 hover:bg-[#6e1014] transition-colors disabled:bg-gray-400"
                             >
-                                {registerMutation.isPending ? "جاري التحقق..." : "تأكيد الحساب"}
+                                {verifyOtpMutation.isPending ? "جاري التحقق..." : "تأكيد الحساب"}
                             </button>
 
                             <button
