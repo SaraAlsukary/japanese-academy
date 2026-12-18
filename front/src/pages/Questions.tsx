@@ -144,7 +144,8 @@ export const Questions: React.FC = () => {
     };
 
     return (
-        <section className="w-full mx-auto px-4 md:px-25 py-10 overflow-hidden" dir="rtl">
+        <section className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-10 overflow-hidden" dir="rtl">
+
             {/* أنيميشن دخول العنوان */}
             <motion.div
                 initial={{ opacity: 0, y: -20 }}

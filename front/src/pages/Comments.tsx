@@ -40,11 +40,11 @@ export default function Comments() {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [itemsPerPage, setItemsPerPage] = useState(3);
     const [isPaused, setIsPaused] = useState(false);
-    const [loading, setLoading] = useState(false)
+    const [loading, setLoading] = useState(false);
 
     // جلب البيانات
     useEffect(() => {
-        setLoading(true)
+        setLoading(true);
         axios
             .get("https://api.japaneseacademy.jp/allcomments")
             .then((response: any) => {
@@ -57,8 +57,10 @@ export default function Comments() {
             .catch((error: any) => {
                 console.error("Error fetching comments, using fallback mock data:", error);
                 setComments(mockComments);
+            })
+            .finally(() => {
+                setLoading(false);
             });
-        setLoading(false)
     }, []);
 
     // تحديد عدد الكروت بناءً على حجم الشاشة (Responsive)
@@ -68,7 +70,7 @@ export default function Comments() {
             else if (window.innerWidth < 1024) setItemsPerPage(2);
             else setItemsPerPage(3);
         };
-        handleResize(); // استدعاء أولي
+        handleResize();
         window.addEventListener("resize", handleResize);
         return () => window.removeEventListener("resize", handleResize);
     }, []);
@@ -97,7 +99,11 @@ export default function Comments() {
     const handlePrev = () => setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
 
     return (
-        <section className="w-full mx-auto  px-4 md:px-30 py-12 overflow-hidden" dir="rtl" id="Comments">
+        <section
+            className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-12 overflow-hidden"
+            dir="rtl"
+            id="Comments"
+        >
             {/* العنوان الرئيسي مع أنيميشن الدخول */}
             <motion.div
                 initial={{ opacity: 0, y: -20 }}
@@ -162,32 +168,36 @@ export default function Comments() {
                 <div className="overflow-hidden w-full py-2">
                     <motion.div
                         className="flex gap-6 w-full"
-                        // معادلة رياضية دقيقة لتحريك الـ Track بناءً على اتجاه RTL والمسافات
                         animate={{ x: `calc(${currentIndex} * (100% + 24px) / ${itemsPerPage})` }}
                         transition={{ type: "spring", stiffness: 300, damping: 30 }}
                     >
-                        {loading?"جاري تحميل التعليقات...":comments.map((comment) => (
-                            <div
-                                key={comment.id}
-                                className="flex-shrink-0"
-                                // حساب عرض الكرت بحيث يملأ المساحة مع الأخذ بالاعتبار الفراغات (gap)
-                                style={{ width: `calc((100% - ${24 * (itemsPerPage - 1)}px) / ${itemsPerPage})` }}
-                            >
-                                <div className="bg-white rounded-2xl p-6 shadow-md border-t-4 border-brand-red flex flex-col justify-between h-full hover:shadow-xl transition-shadow duration-300">
-                                    <p className="text-brand-black text-xl mdtext-4xl leading-relaxed mb-6 italic min-h-[90px]">
-                                        "{comment.comment}"
-                                    </p>
-                                    <div className="border-t border-gray-100 pt-4 mt-auto">
-                                        <p className="text-brand-red font-bold text-xl mb-1">
-                                            {comment.name}
+                        {loading ? (
+                            <div className="w-full text-center py-8 text-xl font-bold text-brand-red">
+                                جاري تحميل التعليقات...
+                            </div>
+                        ) : (
+                            comments.map((comment) => (
+                                <div
+                                    key={comment.id}
+                                    className="flex-shrink-0"
+                                    style={{ width: `calc((100% - ${24 * (itemsPerPage - 1)}px) / ${itemsPerPage})` }}
+                                >
+                                    <div className="bg-white rounded-2xl p-6 shadow-md border-t-4 border-brand-red flex flex-col justify-between h-full hover:shadow-xl transition-shadow duration-300">
+                                        <p className="text-brand-black text-xl md:text-2xl leading-relaxed mb-6 italic min-h-[90px]">
+                                            "{comment.comment}"
                                         </p>
-                                        <p className="text-gray-500 text-lg font-medium">
-                                            {comment.country}
-                                        </p>
+                                        <div className="border-t border-gray-100 pt-4 mt-auto">
+                                            <p className="text-brand-red font-bold text-xl mb-1">
+                                                {comment.name}
+                                            </p>
+                                            <p className="text-gray-500 text-lg font-medium">
+                                                {comment.country}
+                                            </p>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        ))}
+                            ))
+                        )}
                     </motion.div>
                 </div>
 

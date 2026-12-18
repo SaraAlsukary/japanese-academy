@@ -15,10 +15,10 @@ const Subjects: React.FC = () => {
 
   const itemVariants: Variants = {
     hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { duration: 0.6, ease: "easeOut" } 
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: "easeOut" }
     },
   };
 
@@ -38,14 +38,14 @@ const Subjects: React.FC = () => {
   ];
 
   return (
-    <section 
-      dir="rtl" /* ضمان الاتجاه من اليمين لليسار */
-      className="mx-[12px] xl:mx-[90px] mt-16 mb-12 overflow-hidden" 
+    <section
+      dir="rtl"
+      className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 mt-16 mb-12 overflow-hidden"
       id="Study_materials"
     >
       {/* حاوية لضمان بقاء العنوان على اليمين */}
       <div className="text-right">
-        <motion.h2 
+        <motion.h2
           initial={{ opacity: 0, x: 20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.5 }}
@@ -56,7 +56,7 @@ const Subjects: React.FC = () => {
         </motion.h2>
       </div>
 
-      <motion.div 
+      <motion.div
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
@@ -66,10 +66,10 @@ const Subjects: React.FC = () => {
         {/* قسم الصورة (سيظهر على اليمين بفضل dir="rtl") */}
         <motion.div variants={itemVariants} className="w-full lg:w-1/2 relative group">
           <div className="absolute -inset-3 bg-brand-gold rounded-2xl opacity-20 blur-xl group-hover:opacity-30 transition duration-500"></div>
-          <img 
-            className="relative w-full h-auto rounded-2xl shadow-xl border border-brand-gold/30 object-cover" 
-            src={img_material} 
-            alt="المواد الدراسية" 
+          <img
+            className="relative w-full h-auto rounded-2xl shadow-xl border border-brand-gold/30 object-cover"
+            src={img_material}
+            alt="المواد الدراسية"
           />
         </motion.div>
 
@@ -77,14 +77,14 @@ const Subjects: React.FC = () => {
         <motion.div variants={itemVariants} className="w-full lg:w-1/2">
           <ul className="pl-0 space-y-6 m-0 list-none">
             {materials.map((item, index) => (
-              <motion.li 
+              <motion.li
                 key={index}
                 variants={itemVariants}
                 className="relative p-5 md:p-6 rounded-xl bg-white shadow-sm border border-gray-100 hover:shadow-md hover:border-brand-gold/50 transition-all duration-300"
               >
                 {/* خط الزينة الجانبي على اليمين */}
                 <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-brand-red rounded-r-xl"></div>
-                
+
                 {/* إبعاد النص قليلاً عن الخط الأحمر */}
                 <div className="pr-4">
                   <h3 className="text-brand-black font-bold text-xl md:text-3xl mb-2 flex items-center gap-2">

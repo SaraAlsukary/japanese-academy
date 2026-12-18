@@ -24,8 +24,8 @@ export default function Fees_material() {
   const paymentMethods = [pay1, pay2, pay3, pay4, pay5];
 
   return (
-    <div className="container mx-auto px-4 py-10 font-sans text-right" dir="rtl">
-      
+    <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-10 font-sans text-right" dir="rtl">
+
       {/* ================= قسم المقدمة والتعريف بالرسوم ================= */}
       <div className="mb-12 rounded-3xl p-6 md:p-10 shadow-2xl border border-amber-500/30 text-white" id="Fees">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

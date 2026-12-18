@@ -20,11 +20,11 @@ export default function MoreServices() {
 
     return (
         <section
-            className="w-full mx-auto xl:px-[90px] py-16 overflow-hidden"
+            className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-16 overflow-hidden"
             dir="rtl"
             id="More_services"
         >
-            <div className="grid grid-cols-1 px-4 md:px-10 md:pl-30 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
 
                 {/* قسم النصوص */}
                 <motion.div

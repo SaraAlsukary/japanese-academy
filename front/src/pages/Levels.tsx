@@ -20,24 +20,23 @@ const containerVariants: Variants = {
 // إعدادات حركة العنصر الواحد (انزلاق من الأسفل)
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 40 },
-  visible: { 
-    opacity: 1, 
-    y: 0, 
-    transition: { duration: 0.6, ease: "easeOut" } 
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: "easeOut" }
   },
 };
 
 export default function Levels() {
   return (
-    <section 
-      className="px-4 xl:px-[90px] mt-10 overflow-hidden text-brand-black" 
-      id="Level_division" 
+    <section
+      className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 mt-10 overflow-hidden text-brand-black"
+      id="Level_division"
       dir="rtl"
     >
-      
       {/* القسم العلوي: المستويات الدراسية */}
       {/* تم تغيير items-center إلى items-start هنا لجعل المحاذاة علوية */}
-      <motion.div 
+      <motion.div
         className="flex flex-col lg:flex-row items-start gap-8 mb-16"
         initial="hidden"
         whileInView="visible"
@@ -60,7 +59,7 @@ export default function Levels() {
       </motion.div>
 
       {/* قائمة تفاصيل المستويات */}
-      <motion.ul 
+      <motion.ul
         className="flex flex-col gap-10 list-none p-0 mb-10"
         initial="hidden"
         whileInView="visible"
@@ -124,13 +123,13 @@ export default function Levels() {
         </motion.li>
       </motion.ul>
 
-      <motion.hr 
-        initial={{ opacity: 0, scaleX: 0 }} 
-        whileInView={{ opacity: 1, scaleX: 1 }} 
-        className="my-8 border-brand-gold/40" 
+      <motion.hr
+        initial={{ opacity: 0, scaleX: 0 }}
+        whileInView={{ opacity: 1, scaleX: 1 }}
+        className="my-8 border-brand-gold/40"
       />
 
-      <motion.p 
+      <motion.p
         initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ delay: 0.3 }}
         className="text-lg md:text-xl lg:text-2xl text-justify leading-loose mb-10 text-brand-black"
       >
@@ -139,7 +138,7 @@ export default function Levels() {
 
       {/* قسم المهارات (مع التناوب بين اليمين واليسار) */}
       {/* تم تغيير items-center إلى items-start هنا أيضاً */}
-      <motion.ul 
+      <motion.ul
         className="flex flex-col gap-12 list-none p-0 mb-10"
         initial="hidden"
         whileInView="visible"
@@ -204,13 +203,13 @@ export default function Levels() {
         </motion.li>
       </motion.ul>
 
-      <motion.hr 
-        initial={{ opacity: 0, scaleX: 0 }} 
-        whileInView={{ opacity: 1, scaleX: 1 }} 
-        className="my-8 border-brand-gold/40" 
+      <motion.hr
+        initial={{ opacity: 0, scaleX: 0 }}
+        whileInView={{ opacity: 1, scaleX: 1 }}
+        className="my-8 border-brand-gold/40"
       />
 
-      <motion.p 
+      <motion.p
         initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ delay: 0.3 }}
         className="text-lg md:text-xl lg:text-2xl text-justify leading-loose mb-10 text-brand-black"
       >

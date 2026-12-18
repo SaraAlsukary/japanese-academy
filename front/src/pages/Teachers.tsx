@@ -6,31 +6,32 @@ import ReadMore from "../components/ReadMore";
 import { motion, type Variants } from "framer-motion";
 
 export default function Teachers() {
-// 1. أضف : Variants هنا
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.3,
+  const containerVariants: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.3,
+      },
     },
-  },
-};
+  };
 
-// 2. أضف : Variants هنا
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 50 },
-  visible: { 
-    opacity: 1, 
-    y: 0, 
-    transition: { duration: 0.6, ease: "easeOut" } 
-  },
-};
+  const itemVariants: Variants = {
+    hidden: { opacity: 0, y: 50 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: "easeOut" },
+    },
+  };
   return (
-   <section className="px-3 xl:px-[90px] my-10 text-brand-black overflow-hidden" id="Teachers" dir="rtl">
-      
+    <section
+      className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 my-10 text-brand-black overflow-hidden"
+      id="Teachers"
+      dir="rtl"
+    >
       {/* القسم التعريفي العلوي */}
-      <motion.div 
+      <motion.div
         className="mb-8"
         initial={{ opacity: 0, y: -30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -51,9 +52,9 @@ const itemVariants: Variants = {
       </motion.div>
 
       <div className="flex flex-col gap-8">
-        
+
         {/* صورة الهيئة التدريسية المجمعة */}
-        <motion.div 
+        <motion.div
           className="w-full"
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -64,14 +65,14 @@ const itemVariants: Variants = {
         </motion.div>
 
         {/* قائمة المعلمين - مع تأثير التتابع Stagger */}
-        <motion.ul 
+        <motion.ul
           className="flex flex-col gap-10 p-0 list-none"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
         >
-          
+
           {/* 1. الأستاذة يوكو تاناكا */}
           <motion.li variants={itemVariants} className="p-6 md:p-8 bg-white rounded-2xl border border-brand-gold/30 shadow-sm hover:shadow-md transition-shadow">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-brand-red mb-4 border-b-2 border-brand-gold/40 pb-2 inline-block">
@@ -83,11 +84,11 @@ const itemVariants: Variants = {
                   حاصلة على درجة الماجستير في التعليم من جامعة طوكيو، ومتخصصة في تعليم اللغة اليابانية للأجانب منذ أكثر من 10 سنوات. تُجيد العربية وتعمل مع الطلاب العرب على تطوير مهاراتهم في المحادثة والتواصل الفعّال.
                 </ReadMore>
               </div>
-              <motion.img 
+              <motion.img
                 whileHover={{ scale: 1.05 }}
-                className="w-28 h-28 md:w-52 md:h-52 rounded-full object-cover border-4 border-brand-gold shadow-md shrink-0 cursor-pointer" 
-                src={Teacher_1} 
-                alt="الأستاذة يوكو تاناكا" 
+                className="w-28 h-28 md:w-52 md:h-52 rounded-full object-cover border-4 border-brand-gold shadow-md shrink-0 cursor-pointer"
+                src={Teacher_1}
+                alt="الأستاذة يوكو تاناكا"
               />
             </div>
           </motion.li>
@@ -104,11 +105,11 @@ const itemVariants: Variants = {
                   لقد بدأت مسيرتي في دراسة اللغة اليابانية في عام 2009، حيث حصلت على إجازة جامعية من كلية الآداب والعلوم الإنسانية، قسم اللغة اليابانية، في جامعة دمشق. وقد كانت تجربتي الأولى كمُعيدة في قسم اللغة اليابانية خطوةً أساسية لبدء مسيرة أكاديمية هدفها نقل جماليات هذه اللغة وآدابها إلى طلابي.
                 </ReadMore>
               </div>
-              <motion.img 
+              <motion.img
                 whileHover={{ scale: 1.05 }}
-                className="w-28 h-28 md:w-52 md:h-52 rounded-full object-cover border-4 border-brand-gold shadow-md shrink-0 cursor-pointer" 
-                src={Teacher_2} 
-                alt="الأستاذة ناهد المرعي" 
+                className="w-28 h-28 md:w-52 md:h-52 rounded-full object-cover border-4 border-brand-gold shadow-md shrink-0 cursor-pointer"
+                src={Teacher_2}
+                alt="الأستاذة ناهد المرعي"
               />
             </div>
             <div className="text-lg md:text-xl lg:text-2xl leading-loose text-justify text-brand-black">
@@ -132,11 +133,11 @@ const itemVariants: Variants = {
                   لقد بدأ شغفي باللغة والثقافة العربية منذ وقت مبكر، وأمضيت سنوات في الإقامة والعمل في المنطقة العربية، حيث انغمست في تفاصيل الحياة والثقافة العربية وتعلمت اللغة العربية حتى أتقنتها.
                 </ReadMore>
               </div>
-              <motion.img 
+              <motion.img
                 whileHover={{ scale: 1.05 }}
-                className="w-28 h-28 md:w-52 md:h-52 rounded-full object-cover border-4 border-brand-gold shadow-md shrink-0 cursor-pointer" 
-                src={Teacher_3} 
-                alt="الأستاذة ميئكو نشيئوتشي" 
+                className="w-28 h-28 md:w-52 md:h-52 rounded-full object-cover border-4 border-brand-gold shadow-md shrink-0 cursor-pointer"
+                src={Teacher_3}
+                alt="الأستاذة ميئكو نشيئوتشي"
               />
             </div>
             <div className="text-lg md:text-xl lg:text-2xl leading-loose text-justify text-brand-black">
@@ -163,11 +164,11 @@ const itemVariants: Variants = {
                   عندما بدأت رحلتي الأكاديمية في كلية الاقتصاد في جامعة دمشق، كانت اليابان بالنسبة لي مجرد بلد بعيد يقع في أقصى الشرق، وكان كل ما أعرفه عن اللغة اليابانية هي تلك الحروف والكلمات الغريبة التي كانت تظهر في شاشة التلفاز عند مشاهدة (الأنمي) الياباني القادم من ذلك البلد.
                 </p>
               </div>
-              <motion.img 
+              <motion.img
                 whileHover={{ scale: 1.05 }}
-                className="w-28 h-28 md:w-52 md:h-52 rounded-full object-cover border-4 border-brand-gold shadow-md shrink-0 cursor-pointer" 
-                src={Teacher_1} 
-                alt="الأستاذ خالد سليمان" 
+                className="w-28 h-28 md:w-52 md:h-52 rounded-full object-cover border-4 border-brand-gold shadow-md shrink-0 cursor-pointer"
+                src={Teacher_1}
+                alt="الأستاذ خالد سليمان"
               />
             </div>
             <div className="text-lg md:text-xl lg:text-2xl leading-loose text-justify text-brand-black">
